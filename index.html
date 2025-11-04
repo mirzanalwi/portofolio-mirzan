@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio | Mirzan Alwi Alfiyandi Jarwani</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+      color: #f0f0f0;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #00bcd4;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* Foto profil */
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #00bcd4;
+      box-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+      background-image: url('MIRZAN.JPG');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      margin-bottom: 1.5rem;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 25px rgba(0, 188, 212, 0.2); }
+      100% { box-shadow: 0 0 50px rgba(0, 188, 212, 0.5); }
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .intro h2 {
+      font-size: 1.6rem;
+      color: #00e5ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro p {
+      color: #ccc;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Kartu info */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 1rem auto;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 35px rgba(0, 188, 212, 0.4);
+    }
+
+    .card h3 {
+      color: #00bcd4;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Kontak */
+    .contact a {
+      display: inline-block;
+      margin: 0.4rem 0.8rem;
+      text-decoration: none;
+      color: #f1f1f1;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .contact a:hover {
+      color: #00e5ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Animasi masuk */
+    [data-fade] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    [data-fade].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PORTOFOLIO</h1>
+  </header>
+
+  <div class="container">
+    <!-- Foto Profil -->
+    <div class="profile-pic" data-fade></div>
+
+    <!-- Perkenalan -->
+    <div class="intro" data-fade>
+      <h2>Halo, Saya <span class="highlight">Mirzan Alwi Alfiyandi Jarwani</span></h2>
+      <p>
+        Saya lahir di <span class="highlight">Bogor, 19 September 2004</span>.  
+        Saat ini saya bekerja sebagai <span class="highlight">Fotografer & Videografer</span>  
+        dan berdomisili di <span class="highlight">Modangan, Nglegok, Blitar</span>.
+      </p>
+    </div>
+
+    <!-- Pengalaman -->
+    <div class="card" data-fade>
+      <h3>Pengalaman</h3>
+      <p>
+        Saya pernah bekerja sebagai <span class="highlight">Barista</span> di  
+        <span class="highlight">D'Poci Corner Café</span>.  
+        Pengalaman tersebut mengajarkan saya arti ketelitian, pelayanan, dan seni visual —  
+        nilai yang saya terapkan dalam dunia fotografi dan videografi.
+      </p>
+    </div>
+
+    <!-- Kontak -->
+    <div class="card contact" data-fade>
+      <h3>Hubungi Saya</h3>
+      <a href="https://wa.me/6285735786200" target="_blank">📱 WhatsApp</a>
+      <a href="https://instagram.com/exvisart" target="_blank">📸 Instagram</a>
+      <a href="mailto:mirzanalwi404@gmail.com" target="_blank">✉️ Gmail</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Mirzan Alwi Alfiyandi Jarwani | Portofolio Pribadi
+  </footer>
+
+  <script>
+    // Animasi muncul saat scroll
+    const fadeItems = document.querySelectorAll("[data-fade]");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    });
+    fadeItems.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
